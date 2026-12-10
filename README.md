@@ -1,6 +1,6 @@
 # EXNO2DS
 # AIM:
-      To perform Exploratory Data Analysis on the given data set.
+To perform Exploratory Data Analysis on the given data set.
       
 # EXPLANATION:
   The primary aim with exploratory analysis is to examine the data for distribution, outliers and anomalies to direct specific testing of your hypothesis.
@@ -23,7 +23,30 @@ STEP 7: Use cross tabulation method to quantitatively analyze the relationship b
 STEP 8: Use heatmap method of representation to show relationships between two variables, one plotted on each axis.
 
 ## CODING AND OUTPUT
-        <<INCLUDE YOUR CODING AND OUTPUT SCREENSHOTS>>
+ ```python
+        # STEP 1: IMPORT REQUIRED PACKAGES
 
-# RESULT
-        <<INCLUDE YOUR RESULT HERE>>
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Dataset
+data = pd.read_csv('titanic_dataset.csv')
+
+# Clean column names
+data.columns = data.columns.str.strip().str.lower()
+
+print("First 5 Rows:")
+print(data.head())
+
+print("\nColumn Names:")
+print(data.columns.tolist())
+
+
+# STEP 2: REPLACE NULL VALUES USING MEDIAN AND MODE
+
+print("\nNull Values Before Cleaning:")
+print(data.isnull().sum())
+
+# Replace missing numerical values using Median
